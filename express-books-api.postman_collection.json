@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Express Books API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get all books",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/api/books"
+      }
+    },
+    {
+      "name": "Filter by genre",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/books?genre=sci-fi",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "books"],
+          "query": [{ "key": "genre", "value": "sci-fi" }]
+        }
+      }
+    },
+    {
+      "name": "Sort by year",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/books?sort=year",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "books"],
+          "query": [{ "key": "sort", "value": "year" }]
+        }
+      }
+    },
+    {
+      "name": "Filter by genre + sort by year",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/books?genre=programming&sort=year",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "genre", "value": "programming" },
+            { "key": "sort", "value": "year" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get book by id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/api/books/1"
+      }
+    },
+    {
+      "name": "Get book by id — not found",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/api/books/999"
+      }
+    },
+    {
+      "name": "Create book",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/api/books",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Refactoring\",\n  \"author\": \"Martin Fowler\",\n  \"genre\": \"programming\",\n  \"year\": 1999\n}"
+        }
+      }
+    },
+    {
+      "name": "Create book — missing field (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/api/books",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Incomplete Book\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update book",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8000/api/books/3",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"available\": true,\n  \"year\": 2000\n}"
+        }
+      }
+    },
+    {
+      "name": "Update book — not found",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8000/api/books/999",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"available\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete book",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/books/2"
+      }
+    },
+    {
+      "name": "Delete book — not found",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/books/999"
+      }
+    }
+  ]
+}
