@@ -1,0 +1,16 @@
+{
+  "name": "express-books-api",
+  "version": "1.0.0",
+  "description": "REST API built with Node.js and Express to practise `req.params`, `req.query`, and `req.body`.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "joi": "^18.2.3"
+  }
+}
