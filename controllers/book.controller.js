@@ -52,6 +52,11 @@ module.exports.update = async (req, res) => {
 // DELETE /api/books/:id
 // 204 No Content is the conventional response for a successful deletion.
 module.exports.delete = async (req, res) => {
-  await Book.findByIdAndDelete(req.params.id);
+  const book = await Book.findByIdAndDelete(req.params.id);
+
+  if (!book) {
+    return res.status(404).json({ error: "not_found" });
+  }
+
   res.status(204).send();
 };
